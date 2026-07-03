@@ -1,0 +1,101 @@
+Trial log-report__zcQBJ6P failed: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__zcqbj6p__env --project-directory C:\Users\Mahesh Badiger\Downloads\fix-task-broken\log-report\environment -f C:\Users\Mahesh Badiger\AppData\Local\Temp\tmp30jio1_5\log-report__zcQBJ6P__env-docker-compose-resources.json -f C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\Mahesh Badiger\AppData\Local\Temp\tmpyiyme6v5\docker-compose-mounts.json build. Return code: 1. Stdout:  Image log-report__zcqbj6p__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 635B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 347B 0.0s done
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG python:3.12-slim@sha256:<APPROVED_DIGEST> results in empty or invalid base image name (line 3)
+#2 DONE 0.0s
+Dockerfile:3
+
+--------------------
+
+   1 |     # Pin the base image by digest (replace the digest below with the approved one
+
+   2 |     # from the Project Dynamo setup guide if it differs).
+
+   3 | >>> FROM python:3.12-slim@sha256:<APPROVED_DIGEST>
+
+   4 |     
+
+   5 |     RUN pip install --no-cache-dir \
+
+--------------------
+
+failed to solve: failed to parse stage name "python:3.12-slim@sha256:<APPROVED_DIGEST>": invalid reference format
+
+. Stderr: None. 
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 350, in run
+    await self._prepare()
+  File "C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 379, in _prepare
+    await self._setup_agent_environment()
+  File "C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 1095, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 1101, in _start_agent_environment
+    await asyncio.wait_for(
+    ...<4 lines>...
+    )
+  File "C:\Users\Mahesh Badiger\AppData\Local\Programs\Python\Python314\Lib\asyncio\tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 859, in start
+    await self._run_docker_compose_command(["build"])
+  File "C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 625, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__zcqbj6p__env --project-directory C:\Users\Mahesh Badiger\Downloads\fix-task-broken\log-report\environment -f C:\Users\Mahesh Badiger\AppData\Local\Temp\tmp30jio1_5\log-report__zcQBJ6P__env-docker-compose-resources.json -f C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\Mahesh Badiger\AppData\Local\Temp\tmpyiyme6v5\docker-compose-mounts.json build. Return code: 1. Stdout:  Image log-report__zcqbj6p__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 635B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 347B 0.0s done
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG python:3.12-slim@sha256:<APPROVED_DIGEST> results in empty or invalid base image name (line 3)
+#2 DONE 0.0s
+Dockerfile:3
+
+--------------------
+
+   1 |     # Pin the base image by digest (replace the digest below with the approved one
+
+   2 |     # from the Project Dynamo setup guide if it differs).
+
+   3 | >>> FROM python:3.12-slim@sha256:<APPROVED_DIGEST>
+
+   4 |     
+
+   5 |     RUN pip install --no-cache-dir \
+
+--------------------
+
+failed to solve: failed to parse stage name "python:3.12-slim@sha256:<APPROVED_DIGEST>": invalid reference format
+
+. Stderr: None. 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1019, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1004, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 186, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 625, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__zcqbj6p__env --project-directory C:\Users\Mahesh Badiger\Downloads\fix-task-broken\log-report\environment -f C:\Users\Mahesh Badiger\AppData\Local\Temp\tmp30jio1_5\log-report__zcQBJ6P__env-docker-compose-resources.json -f C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\Mahesh Badiger\AppData\Local\Temp\tmpyiyme6v5\docker-compose-mounts.json cp main:/app/report.json jobs\2026-07-03__21-16-28\log-report__zcQBJ6P\artifacts\app\report.json. Return code: 1. Stdout: no container found for service "main"
+. Stderr: None. 
+Not retrying trial because the maximum number of retries has been reached

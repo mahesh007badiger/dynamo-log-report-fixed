@@ -1,0 +1,23 @@
+Skipping image OS validation for hb__9260bdba7620517ff547398be06d6958: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1019, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1004, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 186, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 625, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__9nvmdz4__env --project-directory C:\Users\Mahesh Badiger\Downloads\fix-task-broken\log-report\environment -f C:\Users\Mahesh Badiger\AppData\Local\Temp\tmp61ghqjx5\log-report__9NvmDZ4__env-docker-compose-resources.json -f C:\Users\Mahesh Badiger\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\Mahesh Badiger\AppData\Local\Temp\tmprdnu_csr\docker-compose-mounts.json cp main:/app/report.json jobs\2026-07-03__21-35-09\log-report__9NvmDZ4\artifacts\app\report.json. Return code: 1. Stdout:  log-report__9nvmdz4__env-main-1 Copying log-report__9nvmdz4__env-main-1:/app/report.json to jobs\2026-07-03__21-35-09\log-report__9NvmDZ4\artifacts\app\report.json
+Error response from daemon: Could not find the file /app/report.json in container 4ca2094b8927cb6fba709dc6cbb08e2556b9d662a48e9a497802497d92ef2197
+. Stderr: None. 
